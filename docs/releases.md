@@ -1,22 +1,22 @@
 # Release artifacts
 
-## v1.4.0 preparation and publication boundary
+## v1.4.1 preparation and publication boundary
 
-The next release is **v1.4.0**, prepared from `develop` after #120. The latest
-published version is v1.3.0. The new public result revision, endpoint descriptors
-and conditional Apply option add compatible CLI functionality; existing Apply
-syntax and JSON schema 1 remain supported. A minor version follows the expanded
-CLI release precedent in #115. This is not an MCP-server or v2.0 release.
+The next release is **v1.4.1**, prepared from `develop` after #131 and #133. The
+latest published version is v1.4.0. v1.4.1 changes the Linux build target to
+statically linked musl and updates one locked dependency for an advisory. The
+commands, exit codes, public JSON schema 1 and retained-data formats are the
+same as in v1.4.0, so this is a patch version.
 
-The preparation PR references #119 without closing it. Completing these checks
-and producing Actions artifacts does not publish a compatible tool bundle.
+The preparation PR references #135 without closing it. Completing these checks
+and producing Actions artifacts does not publish a release.
 The repository's release route remains a separately authorized `develop` →
-`main` promotion followed by a new `v1.4.0` tag on the approved `main` commit.
+`main` promotion followed by a new `v1.4.1` tag on the approved `main` commit.
 Existing tags must not move. The tag must match both Cargo version entries.
 
-Before closing #119, verify the published archives and unpacked executable
+Before closing #135, verify the published archives and unpacked executable
 checksums for all four targets, retain their exact source revision and native
-smoke evidence, and give Git City R7 the actual release identity, artifact names
+smoke evidence, and give Git City the actual release identity, artifact names
 and digests. Test-build names and development overrides are not release pins.
 Update the README publication status only when publication is verified.
 
@@ -37,7 +37,7 @@ Windows and Linux currently ship x64; macOS ships both architectures.
 Recheck this mapping when Git City changes its installer targets. These are
 native packages, not universal binaries.
 
-From the release after v1.4.0, the Linux binary is built for musl and statically
+From v1.4.1, the Linux binary is built for musl and statically
 linked (#131): it has no C library requirement, and the release workflow fails
 if it acquires a program interpreter. Releases up to v1.4.0 shipped
 `x86_64-unknown-linux-gnu` instead, linked against the build runner's glibc; the
@@ -107,7 +107,9 @@ keep saved sandbox edits across repeated reads and retries, and refuse incompati
 metadata without rewriting or deletion.
 
 Each target also builds the actual v1.3.0 source commit
-`81a0621b4089749dfa899233a2a3ee06eacad44e` separately. That previous executable
+`81a0621b4089749dfa899233a2a3ee06eacad44e` separately. v1.3.0 stays the
+predecessor for v1.4.1: it is the newest release whose retained data differs
+from the current format, and v1.4.0 data is already in that format. That previous executable
 creates real retained data which the unpacked candidate must read and use:
 
 - Completed results acquire stable public revisions and endpoints, then accept
@@ -155,7 +157,7 @@ python3 scripts/release-artifact.py TARGET vVERSION-test-SOURCE_REVISION \
 ```
 
 Use the `.exe` executable on Windows. `SOURCE_REVISION` is the candidate's full
-`git rev-parse HEAD`. Outputs go to `dist/`. For v1.4.0 the eventual published
-archive names are `git-rehearse-v1.4.0-TARGET.tar.gz` (Unix) or
-`git-rehearse-v1.4.0-TARGET.zip` (Windows); they do not exist until the separately
+`git rev-parse HEAD`. Outputs go to `dist/`. For v1.4.1 the eventual published
+archive names are `git-rehearse-v1.4.1-TARGET.tar.gz` (Unix) or
+`git-rehearse-v1.4.1-TARGET.zip` (Windows); they do not exist until the separately
 authorized release succeeds.
