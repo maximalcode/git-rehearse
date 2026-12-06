@@ -76,6 +76,10 @@ assets from that page.
 | macOS, Apple silicon | `git-rehearse-v1.4.0-aarch64-apple-darwin.tar.gz` |
 | Windows, x86-64 | `git-rehearse-v1.4.0-x86_64-pc-windows-msvc.zip` |
 
+The v1.4.0 Linux binary needs glibc 2.39 or newer. From the next release the
+Linux archive is `…-x86_64-unknown-linux-musl.tar.gz`, a statically linked
+binary with no glibc requirement.
+
 ARM Linux is not built yet — [build from source](#from-source) there, which
 works fine.
 

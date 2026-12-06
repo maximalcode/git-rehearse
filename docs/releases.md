@@ -29,14 +29,21 @@ Windows and Linux currently ship x64; macOS ships both architectures.
 
 | Git City OS / architecture | git-rehearse target | Archive extension | Native test runner |
 | --- | --- | --- | --- |
-| Linux x64 (AppImage, amd64 deb) | `x86_64-unknown-linux-gnu` | `.tar.gz` | `ubuntu-latest` |
+| Linux x64 (AppImage, amd64 deb) | `x86_64-unknown-linux-musl` | `.tar.gz` | `ubuntu-latest` |
 | Windows x64 (NSIS installer) | `x86_64-pc-windows-msvc` | `.zip` | `windows-latest` |
 | macOS x64 (Intel DMG) | `x86_64-apple-darwin` | `.tar.gz` | `macos-15-intel` |
 | macOS arm64 (Apple Silicon DMG) | `aarch64-apple-darwin` | `.tar.gz` | `macos-latest` |
 
 Recheck this mapping when Git City changes its installer targets. These are
-native packages, not universal binaries. Linux uses glibc, not musl; testing
-on the listed runner does not establish compatibility with older distributions.
+native packages, not universal binaries.
+
+From the release after v1.4.0, the Linux binary is built for musl and statically
+linked (#131): it has no C library requirement, and the release workflow fails
+if it acquires a program interpreter. Releases up to v1.4.0 shipped
+`x86_64-unknown-linux-gnu` instead, linked against the build runner's glibc; the
+v1.4.0 binary needs glibc 2.39 or newer. The archive name changes with the
+target, so a bundler's pin must change both. Static linking is checked from the
+binary; no run on an older distribution is part of the workflow.
 
 ## Download and install
 
