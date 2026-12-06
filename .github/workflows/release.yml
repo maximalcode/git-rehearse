@@ -25,8 +25,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # musl, not gnu: a statically linked binary has no glibc floor, so
+          # it runs on distributions older than this runner (#131).
           - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
+            target: x86_64-unknown-linux-musl
           - os: macos-15-intel
             target: x86_64-apple-darwin
           - os: macos-latest
@@ -50,6 +52,16 @@ jobs:
           rustup toolchain install 1.97.1 --profile minimal --target ${{ matrix.target }}
           rustup default 1.97.1
       - run: cargo build --release --locked --target ${{ matrix.target }}
+      # A program interpreter means the binary is dynamically linked and has
+      # picked up the runner's C library again (#131).
+      - name: Linux binary is statically linked
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if readelf -lW "target/${{ matrix.target }}/release/git-rehearse" | grep -q 'Requesting program interpreter'; then
+            echo "::error::the Linux release binary is dynamically linked"
+            exit 1
+          fi
       - name: Build the previous release for real retained-data upgrades
         run: cargo build --manifest-path ../previous/Cargo.toml --release --locked --target ${{ matrix.target }}
 
