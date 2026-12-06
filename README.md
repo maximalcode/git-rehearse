@@ -16,18 +16,21 @@ before/after graph, the conflicts, and a warning if replaying your commits
 quietly changed what they do. Then you choose: apply it, keep it, or throw it
 away. Your repository is not touched until you say so.
 
-> **Status: preparing v1.4.0; latest published release v1.3.0.** The reviewed-result
-> revision and conditional Apply contract below require the new build. The
-> v1.4.0 archives and install tag below become available after publication. Every terminal
+> **Status: preparing v1.4.1; latest published release v1.4.0.** v1.4.1 changes how
+> the Linux binary is built and nothing in the CLI or its data. The v1.4.1 archives
+> and install tag below become available after publication. Every terminal
 > transcript here is real captured output; the exit codes remain compatible.
 > [SCOPE.md](SCOPE.md) is the full plan.
 
 ## Install
 
-### Upgrading to v1.4.0
+### Upgrading to v1.4.1
+
+From v1.4.0, nothing changes: the commands, exit codes, JSON and retained data
+are the same. The rest of this section is about coming from v1.3.0.
 
 Retained results created by v1.3.0 already contain durable origin information.
-When read by v1.4.0, supported completed results gain a public `result_revision`
+When read by v1.4.0 or newer, supported completed results gain a public `result_revision`
 and frozen `result_endpoints` without recreating the rehearsal. Inspect those
 endpoints, then use `apply <id> --expected-result-revision <revision>` to adopt
 that exact result. An unchanged read returns the same revision. The old
@@ -47,7 +50,7 @@ the native upgrade checks and publication boundary.
 
 Kept rehearsals from v1.2.0 use metadata schema 2. They remain readable as
 reference material and their original `meta.json` is preserved unchanged, but
-they have no durable worktree origin, so v1.3.0 and v1.4.0 refuse automatic Apply.
+they have no durable worktree origin, so v1.3.0 and newer refuse automatic Apply.
 Create a new rehearsal before using automatic Apply.
 
 Older schema 1 metadata is migrated when first read. The migration saves the
@@ -59,26 +62,26 @@ left in place so they can be recovered or diagnosed.
 
 Version 1 Undo records remain readable for manual recovery only because they
 lack durable origin information. Version 2 records include that origin and can
-be used by v1.3.0 and v1.4.0 when their worktree and repository still match.
+be used by v1.3.0 and newer when their worktree and repository still match.
 
 ### A prebuilt binary
 
 The [releases page](https://github.com/maximalcode/git-rehearse/releases)
 carries an archive per platform with a SHA-256 sum beside it. Download it,
 check the sum, and put the `git-rehearse` inside on your `PATH`.
-These are the prepared v1.4.0 names; until publication, use the existing v1.3.0
+These are the prepared v1.4.1 names; until publication, use the existing v1.4.0
 assets from that page.
 
 | platform | archive |
 |---|---|
-| Linux, x86-64 | `git-rehearse-v1.4.0-x86_64-unknown-linux-gnu.tar.gz` |
-| macOS, Intel | `git-rehearse-v1.4.0-x86_64-apple-darwin.tar.gz` |
-| macOS, Apple silicon | `git-rehearse-v1.4.0-aarch64-apple-darwin.tar.gz` |
-| Windows, x86-64 | `git-rehearse-v1.4.0-x86_64-pc-windows-msvc.zip` |
+| Linux, x86-64 | `git-rehearse-v1.4.1-x86_64-unknown-linux-musl.tar.gz` |
+| macOS, Intel | `git-rehearse-v1.4.1-x86_64-apple-darwin.tar.gz` |
+| macOS, Apple silicon | `git-rehearse-v1.4.1-aarch64-apple-darwin.tar.gz` |
+| Windows, x86-64 | `git-rehearse-v1.4.1-x86_64-pc-windows-msvc.zip` |
 
-The v1.4.0 Linux binary needs glibc 2.39 or newer. From the next release the
-Linux archive is `…-x86_64-unknown-linux-musl.tar.gz`, a statically linked
-binary with no glibc requirement.
+The Linux binary is statically linked and has no glibc requirement. Up to
+v1.4.0 the Linux archive was `…-x86_64-unknown-linux-gnu.tar.gz`, and the
+v1.4.0 binary needs glibc 2.39 or newer.
 
 ARM Linux is not built yet — [build from source](#from-source) there, which
 works fine.
@@ -86,10 +89,10 @@ works fine.
 ### From source
 
 Needs [Rust 1.97 or newer](https://rustup.rs) and `git` on your `PATH`.
-After v1.4.0 is published:
+After v1.4.1 is published:
 
 ```bash
-cargo install --git https://github.com/maximalcode/git-rehearse --tag v1.4.0
+cargo install --git https://github.com/maximalcode/git-rehearse --tag v1.4.1
 ```
 
 Or from a clone, to track `develop`:
